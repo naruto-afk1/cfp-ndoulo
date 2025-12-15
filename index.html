@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="logo.png" type="image/x-icon">
+    <title>CFP Ndoulo - Centre de Formation Professionnelle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* Modern Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+            padding: 0; /* keep header height controlled by explicit height */
+            height: 110px; /* increased header height so logo is visible */
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            overflow: visible;
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo img {
+            max-height: 100px; /* larger so logo content is visible */
+            height: auto;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: rgba(99, 102, 241, 0.08);
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Modern Hero */
+        .hero {
+            margin-top: 110px;
+            background: var(--gradient);
+            color: white;
+            padding: 8rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        /* Modern Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ea952;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Value Proposition */
+        .value-prop {
+            padding: 5rem 2rem;
+            background: var(--light);
+        }
+
+        .value-grid {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-card h3 {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .value-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--dark);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Journey Section */
+        .journey-section {
+            background: var(--white);
+        }
+
+        .journey-steps {
+            max-width: 1000px;
+            margin: 3rem auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .journey-step {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .journey-step:hover {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            background: var(--gradient);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .step-content h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .step-content p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        /* Qualities Section */
+        .qualities-section {
+            background: var(--dark);
+            color: white;
+            padding: 5rem 2rem;
+        }
+
+        .qualities-grid {
+            max-width: 1200px;
+            margin: 3rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .quality-item {
+            background: var(--dark-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quality-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .quality-item:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .quality-item:hover::before {
+            opacity: 0.1;
+        }
+
+        .quality-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quality-item p {
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .about-text h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        /* Formations Section */
+        .formations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .formation-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            position: relative;
+        }
+
+        .formation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .formation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .formation-card:hover::before {
+            opacity: 0.03;
+        }
+
+        .formation-header {
+            background: var(--gradient);
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .formation-header h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .formation-body {
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .formation-badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 0.2rem;
+            font-weight: 600;
+        }
+
+        .formation-body p {
+            margin-top: 1rem;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        /* Perspective Section */
+        .perspective-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .perspective-item {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid rgba(99, 102, 241, 0.1);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .perspective-item:hover {
+            background: var(--gradient);
+            color: white;
+            transform: scale(1.05);
+            border-color: transparent;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Inscription Section */
+        .inscription-section {
+            background: var(--light);
+            padding: 5rem 2rem;
+        }
+
+        .inscription-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .inscription-cta {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .inscription-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .inscription-box {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .inscription-box:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .inscription-box h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .inscription-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .inscription-box li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .inscription-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: var(--gradient);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-item {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .contact-item h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .contact-form {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            /* Tablet: keep logo visible */
+            header {
+                height: 110px;
+            }
+
+            .logo img {
+                max-height: 80px;
+            }
+
+            .logo-text {
+                display: inline-block;
+                font-size: 1rem;
+            }
+
+            .hero {
+                margin-top: 110px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            /* Mobile: still make logo readable but compact */
+            .logo img {
+                max-height: 100px;
+            }
+
+            .logo-text {
+                display: none;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 110px;
+                left: -100%;
+                flex-direction: column;
+                background: var(--white);
+                width: 100%;
+                padding: 2rem;
+                transition: left 0.3s;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .journey-step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .journey-step:hover {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav>
+            <a href="#accueil" class="logo"><img src="logo.png" alt="CFP Ndoulo logo"><span class="logo-text">CFP Ndoulo</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#formations">Formations</a></li>
+                <li><a href="#inscription">Inscription</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <h1>Centre de Formation Professionnelle de Ndoulo</h1>
+            <p>Excellence • Performance • Entrepreneuriat</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/221766352121?text=Bonjour,%20je%20souhaite%20m'inscrire%20au%20CFP%20Ndoulo" class="btn btn-whatsapp" target="_blank">
+                    📱 S'inscrire via WhatsApp
+                </a>
+                <a href="#inscription" class="btn btn-outline">
+                    📋 Plus d'informations
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="value-prop">
+        <h2>Notre Promesse</h2>
+        <p class="section-subtitle">Nous formons les professionnels de demain avec rigueur et passion</p>
+        <div class="value-grid">
+            <div class="value-card">
+                <h3>🎓 Un Esprit Créatif</h3>
+                <p>Innovateur • Inventif • Designer</p>
+            </div>
+            <div class="value-card">
+                <h3>👔 Un Professionnel Avisé</h3>
+                <p>Qualifié • Compétent • Rigoureux</p>
+            </div>
+            <div class="value-card">
+                <h3>🚀 Un Futur Entrepreneur</h3>
+                <p>Leader • Bâtisseur • Autonome</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="journey-section">
+        <h2>Votre Parcours de Réussite</h2>
+        <p class="section-subtitle">Trois étapes pour transformer votre avenir professionnel</p>
+        <div class="journey-steps">
+            <div class="journey-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Dès l'Inscription</h3>
+                    <p><strong>Il a choisi l'excellence</strong> - Rejoignez une formation de qualité reconnue par le MEFPT</p>
+                </div>
+            </div>
+            <div class="journey-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Pendant la Formation</h3>
+                    <p><strong>Il maîtrise le savoir-faire</strong> - Développez vos compétences avec nos formateurs experts</p>
+                </div>
+            </div>
+            <div class="journey-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Après la Formation</h3>
+                    <p><strong>Il est prêt à entreprendre</strong> - Lancez votre carrière ou créez votre propre entreprise</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="qualities-section">
+        <h2 style="color: white;">Nos Valeurs Clés</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Ce qui fait la différence au CFP Ndoulo</p>
+        <div class="qualities-grid">
+            <div class="quality-item">
+                <h3>Performance</h3>
+                <p>Excellence dans tous nos programmes</p>
+            </div>
+            <div class="quality-item">
+                <h3>Avancement</h3>
+                <p>Progression garantie de vos compétences</p>
+            </div>
+            <div class="quality-item">
+                <h3>Secteurs d'Avenir</h3>
+                <p>Formations adaptées au marché</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="apropos">
+        <h2>À Propos du CFP Ndoulo</h2>
+        <p class="section-subtitle">Un établissement d'excellence au service de la formation professionnelle</p>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Notre Mission</h3>
+                <p>Le Centre de Formation Professionnelle de Ndoulo est un établissement public créé en 2011 qui œuvre pour le développement des compétences professionnelles des jeunes et des adultes en milieu rural.</p>
+                <p style="margin-top: 1rem;"><strong>Tutelle:</strong> Ministère de l'Emploi, de la Formation Professionnelle et Technique (MEFPT)</p>
+                <p><strong>Arrêté:</strong> 17499 du 05/11/2013</p>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>2011</h3>
+                    <p>Année de création</p>
+                </div>
+                <div class="stat-card">
+                    <h3>5+</h3>
+                    <p>Filières actives</p>
+                </div>
+                <div class="stat-card">
+                    <h3>100%</h3>
+                    <p>Engagement qualité</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Zone Rurale</h3>
+                    <p>Impact local</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="formations">
+        <h2>Nos Formations</h2>
+        <p class="section-subtitle">Des programmes certifiés pour votre réussite professionnelle</p>
+        <div class="formations-grid">
+            <div class="formation-card">
+                <div class="formation-header">
+                    <h3>Habillement</h3>
+                </div>
+                <div class="formation-body">
+                    <span class="formation-badge">CAP</span>
+                    <span class="formation-badge">Attesté</span>
+                    <p>Formation complète en couture et confection textile</p>
+                </div>
+            </div>
+
+            <div class="formation-card">
+                <div class="formation-header">
+                    <h3>Restauration</h3>
+                </div>
+                <div class="formation-body">
+                    <span class="formation-badge">CAP</span>
+                    <span class="formation-badge">Attesté</span>
+                    <p>Arts culinaires et gestion de restaurant</p>
+                </div>
+            </div>
+
+            <div class="formation-card">
+                <div class="formation-header">
+                    <h3>Coiffure</h3>
+                </div>
+                <div class="formation-body">
+                    <span class="formation-badge">CAP</span>
+                    <span class="formation-badge">Attesté</span>
+                    <p>Techniques professionnelles de coiffure</p>
+                </div>
+            </div>
+
+            <div class="formation-card">
+                <div class="formation-header">
+                    <h3>Électricité</h3>
+                </div>
+                <div class="formation-body">
+                    <span class="formation-badge">CAP</span>
+                    <span class="formation-badge">BEP</span>
+                    <p>Installation et maintenance électrique</p>
+                </div>
+            </div>
+
+            <div class="formation-card">
+                <div class="formation-header">
+                    <h3>Agri-Élevage</h3>
+                </div>
+                <div class="formation-body">
+                    <span class="formation-badge">Formation</span>
+                    <p>Techniques agricoles et élevage moderne</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 5rem;">Formations en Perspective</h2>
+        <p class="section-subtitle">Bientôt disponibles pour élargir vos opportunités</p>
+        <div class="perspective-grid">
+            <div class="perspective-item">Froid et Climatisation</div>
+            <div class="perspective-item">Plomberie</div>
+            <div class="perspective-item">Maçonnerie</div>
+            <div class="perspective-item">Ouvrages Métalliques</div>
+            <div class="perspective-item">Menuiserie Bois</div>
+            <div class="perspective-item">CPS</div>
+        </div>
+    </section>
+
+    <section class="inscription-section" id="inscription">
+        <h2>Modalités d'Inscription</h2>
+        <p class="section-subtitle">Rejoignez-nous en quelques étapes simples</p>
+        <div class="inscription-content">
+            <div class="inscription-cta">
+                <a href="https://wa.me/221766352121?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20l'inscription%20au%20CFP%20Ndoulo" class="btn btn-whatsapp" target="_blank">
+                    📱 Demander les Détails d'Inscription
+                </a>
+            </div>
+            <div class="inscription-grid">
+                <div class="inscription-box">
+                    <h3>Conditions d'Admission</h3>
+                    <ul>
+                        <li><strong>CAP:</strong> Niveau minimum 4ème / BFEM souhaité</li>
+                        <li><strong>Attesté:</strong> Niveau inférieur à la 4ème</li>
+                    </ul>
+                </div>
+
+                <div class="inscription-box">
+                    <h3>Dossier à Fournir</h3>
+                    <ul>
+                        <li>Extrait de naissance</li>
+                        <li>Certificat de scolarité ou dernier bulletin</li>
+                        <li>2 photos d'identité</li>
+                        <li>Fiche de renseignements (à retirer au CFP)</li>
+                    </ul>
+                </div>
+
+                <div class="inscription-box">
+                    <h3>Frais</h3>
+                    <ul>
+                        <li>Frais de dossier: <strong>1.000 FCFA</strong></li>
+                        <li>Frais d'inscription: <strong>15.000 FCFA</strong></li>
+                    </ul>
+                </div>
+
+                <div class="inscription-box">
+                    <h3>Calendrier</h3>
+                    <ul>
+                        <li>Dépôt des dossiers: Fin septembre – fin octobre</li>
+                        <li>Test d'entrée: Fin octobre</li>
+                        <li>Rentrée: Début octobre</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contactez-Nous</h2>
+        <p class="section-subtitle">Nous sommes là pour répondre à toutes vos questions</p>
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📍 Adresse</h3>
+                    <p>Route Diourbel-Touba, face Brigade de Gendarmerie – Ndoulo</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Téléphone</h3>
+                    <p>+221 76 635 21 21</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📱 WhatsApp</h3>
+                    <p>+221 76 635 21 21</p>
+                </div>
+                <div class="contact-item">
+                    <h3>✉️ Email</h3>
+                    <p>cfpndoulo@gmail.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3>🏛️ Tutelle</h3>
+                    <p>Ministère de l'Emploi, de la Formation Professionnelle et Technique</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Envoyez-nous un Message via WhatsApp</h3>
+                <form onsubmit="handleWhatsAppSubmit(event)">
+                    <div class="form-group">
+                        <label for="nom">Nom complet *</label>
+                        <input type="text" id="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telephone">Téléphone *</label>
+                        <input type="tel" id="telephone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="filiere">Filière d'intérêt</label>
+                        <select id="filiere">
+                            <option value="">Sélectionner une filière</option>
+                            <option value="Habillement">Habillement</option>
+                            <option value="Restauration">Restauration</option>
+                            <option value="Coiffure">Coiffure</option>
+                            <option value="Électricité">Électricité</option>
+                            <option value="Agri-élevage">Agri-élevage</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-whatsapp" style="width: 100%; justify-content: center;">
+                        📱 Envoyer via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CFP Ndoulo</h3>
+                <p>Centre de Formation Professionnelle agréé par le MEFPT</p>
+            </div>
+            <div class="footer-section">
+                <h3>Nos Partenaires</h3>
+                <p>3FPT • ONFP • FIT Sénégal • LuxDev • Mairie de Ndoulo • Chambre des Métiers</p>
+            </div>
+            <div class="footer-section">
+                <h3>Vision</h3>
+                <p>Faire du CFP de Ndoulo un centre de référence en formation professionnelle en zone rurale</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CFP Ndoulo - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/221766352121?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20le%20CFP%20Ndoulo" class="whatsapp-float" target="_blank" title="Contactez-nous sur WhatsApp">
+        <span>💬</span>
+    </a>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function handleWhatsAppSubmit(e) {
+            e.preventDefault();
+            
+            const nom = document.getElementById('nom').value;
+            const telephone = document.getElementById('telephone').value;
+            const filiere = document.getElementById('filiere').value;
+            const message = document.getElementById('message').value;
+            
+            let whatsappMessage = `Bonjour CFP Ndoulo,%0A%0A`;
+            whatsappMessage += `*Nom:* ${nom}%0A`;
+            whatsappMessage += `*Téléphone:* ${telephone}%0A`;
+            if (filiere) {
+                whatsappMessage += `*Filière d'intérêt:* ${filiere}%0A`;
+            }
+            whatsappMessage += `%0A*Message:*%0A${message}`;
+            
+            const whatsappURL = `https://wa.me/221766352121?text=${whatsappMessage}`;
+            window.open(whatsappURL, '_blank');
+            
+            e.target.reset();
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.formation-card, .stat-card, .inscription-box, .value-card, .quality-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
